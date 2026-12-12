@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ROMAN // CODE STUDIO ULTIMATE</title>
+  <style>
+    :root {
+      --bg-dark: #07070f;
+      --bg-panel: #0e0e1c;
+      --bg-elevated: #15152b;
+      --neon-primary: #00f3ff;
+      --neon-secondary: #b537f2;
+      --neon-accent: #ff007f;
+      --neon-green: #00ff9d;
+      --text-main: #f0f4ff;
+      --text-muted: #8a94b8;
+      --border-glow: rgba(181, 55, 242, 0.38);
+      --font-mono: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Tema Varyasyonları */
+    body.theme-pink {
+      --neon-primary: #ff2a85;
+      --neon-secondary: #9d4edd;
+      --neon-accent: #00f3ff;
+      --border-glow: rgba(255, 42, 133, 0.42);
+    }
+
+    body.theme-matrix {
+      --neon-primary: #00ff9d;
+      --neon-secondary: #00b8ff;
+      --neon-accent: #b537f2;
+      --border-glow: rgba(0, 255, 157, 0.35);
+    }
+
+    body.theme-abyss {
+      --bg-dark: #030306;
+      --bg-panel: #08080e;
+      --bg-elevated: #10101c;
+      --neon-primary: #70e1f5;
+      --neon-secondary: #ffd194;
+      --neon-accent: #ff5e7e;
+      --border-glow: rgba(112, 225, 245, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Üst Header */
+    header {
+      height: 58px;
+      background: linear-gradient(90deg, var(--bg-dark) 0%, var(--bg-elevated) 50%, var(--bg-dark) 100%);
+      border-bottom: 1px solid var(--border-glow);
+      box-shadow: 0 2px 20px rgba(0, 243, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      z-index: 30;
+      flex-shrink: 0;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--neon-primary), var(--neon-secondary), var(--neon-accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-family: var(--font-mono);
+      color: #05050a;
+      font-size: 15px;
+      box-shadow: 0 0 15px var(--border-glow);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      background: linear-gradient(90deg, var(--neon-primary), var(--neon-secondary), var(--neon-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.78rem;
+      padding: 7px 11px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-run {
+      background: linear-gradient(135deg, var(--neon-primary), var(--neon-secondary));
+      color: #05050c;
+      font-weight: 800;
+      box-shadow: 0 0 14px var(--border-glow);
+    }
+
+    .btn-run:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.1);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-glow);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--neon-accent);
+      box-shadow: 0 0 10px rgba(255, 0, 127, 0.25);
+    }
+
+    .btn-helper {
+      background: linear-gradient(135deg, rgba(181, 55, 242, 0.25), rgba(255, 0, 127, 0.25));
+      color: var(--neon-primary);
+      border: 1px solid var(--neon-primary);
+    }
+
+    /* Araç Çubuğu: Diller + Tema + Ekran */
+    .toolbar {
+      height: 46px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 10px;
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .lang-tabs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lang-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .lang-tab:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .lang-tab.active {
+      background: rgba(181, 55, 242, 0.16);
+      border-color: var(--neon-primary);
+      color: #fff;
+      box-shadow: 0 0 10px var(--border-glow);
+    }
+
+    .dot { width: 7px; height: 7px; border-radius: 50%; }
+    .dot-web { background: #00f3ff; }
+    .dot-py { background: #00ff9d; }
+    .dot-java { background: #ff007f; }
+    .dot-cpp { background: #b537f2; }
+    .dot-sql { background: #ffbe0b; }
+
+    .right-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    select.theme-select {
+      background: var(--bg-dark);
+      color: var(--neon-primary);
+      border: 1px solid var(--border-glow);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .device-switcher {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--bg-dark);
+      padding: 3px;
+      border-radius: 7px;
+      border: 1px solid var(--border-glow);
+    }
+
+    .device-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 0.73rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .device-btn.active {
+      background: rgba(0, 243, 255, 0.18);
+      color: var(--neon-primary);
+    }
+
+    /* Mobil Görünüm Geçiş Çubuğu */
+    .mobile-view-toggle {
+      display: none;
+      background: var(--bg-elevated);
+      padding: 4px;
+      border-bottom: 1px solid var(--border-glow);
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mobile-view-toggle button {
+      flex: 1;
+      padding: 7px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .mobile-view-toggle button.active {
+      background: linear-gradient(90deg, var(--neon-secondary), var(--neon-accent));
+      color: #fff;
+    }
+
+    /* Ana Çalışma Alanı */
+    .workspace {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Sol Panel: Editör */
+    .editor-pane {
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border-glow);
+      background: var(--bg-dark);
+      position: relative;
+    }
+
+    .sub-tabs {
+      display: flex;
+      background: #0b0b16;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0 10px;
+      gap: 4px;
+      height: 36px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .file-tabs-group {
+      display: flex;
+      gap: 4px;
+    }
+
+    .sub-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    .sub-tab.active {
+      color: var(--neon-primary);
+      border-bottom-color: var(--neon-primary);
+      background: rgba(0, 243, 255, 0.05);
+    }
+
+    .editor-container {
+      flex: 1;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .line-numbers {
+      width: 44px;
+      background: #090913;
+      color: #4c567a;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.6;
+      padding: 14px 6px;
+      text-align: right;
+      user-select: none;
+      overflow: hidden;
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .line-num-item.error-line {
+      background: rgba(255, 0, 85, 0.35);
+      color: #ff4d6d;
+      font-weight: bold;
+      border-radius: 3px;
+    }
+
+    textarea.code-input {
+      flex: 1;
+      background: transparent;
+      color: #e6ecff;
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.6;
+      padding: 14px;
+      tab-size: 2;
+      white-space: pre;
+      overflow: auto;
+      caret-color: var(--neon-accent);
+    }
+
+    .quick-keys {
+      height: 36px;
+      background: #0b0b18;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px;
+      overflow-x: auto;
+      flex-shrink: 0;
+    }
+
+    .q-key {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-glow);
+      color: var(--neon-primary);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .q-key:active {
+      background: var(--neon-primary);
+      color: #000;
+    }
+
+    /* Sağ Panel: Önizleme ve Konsol */
+    .output-pane {
+      width: 50%;
+      display: flex;
+      flex-direction: column;
+      background: #06060c;
+    }
+
+    .preview-header {
+      height: 36px;
+      background: #0b0b16;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .preview-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #13132b 0%, #06060c 100%);
+      padding: 10px;
+      overflow: auto;
+      position: relative;
+    }
+
+    .preview-stage.fullscreen-preview {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      padding: 0;
+      background: #000;
+    }
+
+    .exit-fs-btn {
+      display: none;
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 101;
+      background: var(--neon-accent);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.7);
+    }
+
+    .preview-stage.fullscreen-preview + .exit-fs-btn {
+      display: block;
+    }
+
+    iframe#previewFrame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #ffffff;
+      border-radius: 8px;
+      transition: width 0.3s ease, height 0.3s ease;
+    }
+
+    iframe#previewFrame.tablet-mode {
+      width: 768px;
+      max-width: 100%;
+      height: 92%;
+      border: 6px solid #1e1e38;
+      border-radius: 18px;
+    }
+
+    iframe#previewFrame.mobile-mode {
+      width: 375px;
+      max-width: 100%;
+      height: 92%;
+      border: 6px solid #1e1e38;
+      border-radius: 26px;
+    }
+
+    /* Terminal / Konsol */
+    .console-box {
+      height: 38%;
+      min-height: 130px;
+      background: #080811;
+      border-top: 1px solid var(--border-glow);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .console-box.full-height {
+      height: 100%;
+      border-top: none;
+    }
+
+    .console-header {
+      height: 32px;
+      background: #0d0d1c;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: var(--neon-accent);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .console-logs {
+      flex: 1;
+      padding: 10px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .log-info { color: var(--neon-primary); }
+    .log-out { color: #e8f0ff; }
+    .log-err { color: #ff4d6d; font-weight: 600; }
+    .log-sys { color: var(--neon-green); }
+
+    /* SQL Tablo Görünümü */
+    .sql-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      font-size: 0.78rem;
+    }
+    .sql-table th {
+      background: rgba(0, 243, 255, 0.15);
+      color: var(--neon-primary);
+      border: 1px solid var(--border-glow);
+      padding: 6px 10px;
+      text-align: left;
+    }
+    .sql-table td {
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 5px 10px;
+      color: #fff;
+    }
+
+    /* Yan Çekmece: Kod Yardımcısı & Proje Yöneticisi */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 3, 10, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-overlay.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: 380px;
+      max-width: 92vw;
+      height: 100%;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--neon-primary);
+      box-shadow: -5px 0 30px rgba(0, 0, 0, 0.8);
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-glow);
+      margin-bottom: 14px;
+    }
+
+    .drawer-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--neon-primary);
+      letter-spacing: 0.5px;
+    }
+
+    .snippet-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-glow);
+      border-radius: 8px;
+      padding: 11px;
+      margin-bottom: 10px;
+    }
+
+    .snippet-card h4 {
+      font-size: 0.85rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .snippet-card p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .snippet-preview {
+      background: #07070f;
+      padding: 8px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--neon-green);
+      overflow-x: auto;
+      margin-bottom: 8px;
+      white-space: pre;
+    }
+
+    .project-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-glow);
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .project-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .project-name {
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #fff;
+    }
+
+    .project-meta {
+      font-size: 0.7rem;
+      color: var(--neon-primary);
+      font-family: var(--font-mono);
+    }
+
+    .save-box {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .save-input {
+      flex: 1;
+      background: var(--bg-dark);
+      border: 1px solid var(--neon-primary);
+      color: #fff;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--neon-primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 0 20px var(--border-glow);
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .device-switcher { display: none !important; }
+      .mobile-view-toggle { display: flex; }
+      .workspace { flex-direction: column; }
+      .editor-pane, .output-pane {
+        width: 100%;
+        height: 100%;
+        border-right: none;
+      }
+      .hidden-mobile { display: none !important; }
+    }
+
+    @media (max-width: 540px) {
+      .brand-title { font-size: 0.9rem; }
+      .btn span.btn-text { display: none; }
+      .btn { padding: 7px 9px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Üst Başlık -->
+  <header>
+    <div class="brand">
+      <div class="brand-icon">&lt;/&gt;</div>
+      <div class="brand-title">ROMAN // CODE STUDIO</div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn btn-helper" onclick="openDrawer('assistant')" title="Roman Kod Yardımcısı">
+        🤖 <span class="btn-text">Yardımcı</span>
+      </button>
+      <button class="btn btn-secondary" onclick="openDrawer('projects')" title="Projelerim">
+        📁 <span class="btn-text">Projeler</span>
+      </button>
+      <button class="btn btn-secondary" onclick="formatCode()" title="Kodu Düzenle">
+        ✨ <span class="btn-text">Düzenle</span>
+      </button>
+      <button class="btn btn-secondary" onclick="downloadProject()" title="Dosyayı İndir">
+        💾 <span class="btn-text">İndir</span>
+      </button>
+      <button class="btn btn-run" onclick="runCode()" title="Kodu Çalıştır">
+        ▶ <span>ÇALIŞTIR</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Dil, Tema ve Ekran Boyutu Çubuğu -->
+  <div class="toolbar">
+    <div class="lang-tabs">
+      <button class="lang-tab active" data-lang="web" onclick="switchLanguage('web')">
+        <span class="dot dot-web"></span> HTML/CSS/JS
+      </button>
+      <button class="lang-tab" data-lang="python" onclick="switchLanguage('python')">
+        <span class="dot dot-py"></span> Python
+      </button>
+      <button class="lang-tab" data-lang="java" onclick="switchLanguage('java')">
+        <span class="dot dot-java"></span> Java
+      </button>
+      <button class="lang-tab" data-lang="cpp" onclick="switchLanguage('cpp')">
+        <span class="dot dot-cpp"></span> C / C++
+      </button>
+      <button class="lang-tab" data-lang="sql" onclick="switchLanguage('sql')">
+        <span class="dot dot-sql"></span> SQL
+      </button>
+    </div>
+
+    <div class="right-controls">
+      <select class="theme-select" id="themeSelect" onchange="changeTheme(this.value)" title="Neon Tema Seç">
+        <option value="">🌌 Roman Cyber</option>
+        <option value="theme-pink">💖 Hyper Pink</option>
+        <option value="theme-matrix">🟢 Matrix Neon</option>
+        <option value="theme-abyss">🌑 Abyss Dark</option>
+      </select>
+
+      <div class="device-switcher" id="deviceSwitcher">
+        <button class="device-btn active" onclick="setPreviewDevice('desktop', this)">💻 PC</button>
+        <button class="device-btn" onclick="setPreviewDevice('tablet', this)">📱 Tablet</button>
+        <button class="device-btn" onclick="setPreviewDevice('mobile', this)">📲 Telefon</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobil / Tablet Geçiş -->
+  <div class="mobile-view-toggle">
+    <button id="mobEditBtn" class="active" onclick="setMobilePane('editor')">📝 KOD EDİTÖRÜ</button>
+    <button id="mobOutBtn" onclick="setMobilePane('output')">🚀 CANLI SONUÇ / KONSOL</button>
+  </div>
+
+  <!-- Ana Çalışma Alanı -->
+  <main class="workspace">
+    <!-- Kod Editörü -->
+    <section class="editor-pane" id="editorPane">
+      <div class="sub-tabs" id="webSubTabs">
+        <div class="file-tabs-group">
+          <button class="sub-tab active" data-file="html" onclick="switchWebFile('html')">index.html</button>
+          <button class="sub-tab" data-file="css" onclick="switchWebFile('css')">style.css</button>
+          <button class="sub-tab" data-file="js" onclick="switchWebFile('js')">script.js</button>
+        </div>
+        <button class="btn-secondary" style="padding: 3px 8px; font-size: 0.7rem;" onclick="copyCode()">📋 Kopyala</button>
+      </div>
+
+      <div class="editor-container">
+        <div class="line-numbers" id="lineNumbers"></div>
+        <textarea id="codeEditor" class="code-input" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+      </div>
+
+      <div class="quick-keys">
+        <button class="q-key" onclick="insertSymbol('  ')">TAB</button>
+        <button class="q-key" onclick="insertSymbol('&lt;&gt;')">&lt;&gt;</button>
+        <button class="q-key" onclick="insertSymbol('{}')">{}</button>
+        <button class="q-key" onclick="insertSymbol('()')">()</button>
+        <button class="q-key" onclick="insertSymbol('[]')">[]</button>
+        <button class="q-key" onclick="insertSymbol(';')">;</button>
+        <button class="q-key" onclick="insertSymbol(':')">:</button>
+        <button class="q-key" onclick="insertSymbol('=&gt;')">=&gt;</button>
+        <button class="q-key" onclick="insertSymbol('&quot;&quot;')">""</button>
+        <button class="q-key" onclick="resetCurrentCode()">↺ Sıfırla</button>
+      </div>
+    </section>
+
+    <!-- Canlı Önizleme ve Konsol -->
+    <section class="output-pane hidden-mobile" id="outputPane">
+      <div class="preview-header" id="previewHeader">
+        <span>CANLI ÖNİZLEME (SANDBOX)</span>
+        <button class="btn-secondary" style="padding: 2px 8px; font-size: 0.7rem;" onclick="toggleFullscreenPreview()">⛶ Tam Ekran</button>
+      </div>
+
+      <div class="preview-stage" id="previewStage">
+        <iframe id="previewFrame" sandbox="allow-scripts allow-modals"></iframe>
+      </div>
+      <button class="exit-fs-btn" onclick="toggleFullscreenPreview()">✕ Tam Ekrandan Çık</button>
+
+      <div class="console-box" id="consoleBox">
+        <div class="console-header">
+          <span>TERMINAL // ROMAN ÇIKTI KONSOLU</span>
+          <button class="btn-secondary" style="padding: 2px 8px; font-size: 0.7rem;" onclick="clearConsole()">Temizle</button>
+        </div>
+        <div class="console-logs" id="consoleLogs"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Yan Çekmece (Kod Yardımcısı & Proje Yöneticisi) -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawerOnBackdrop(event)">
+    <div class="drawer-panel" id="drawerContent"></div>
+  </div>
+
+  <div class="toast" id="toast">Bildirim</div>
+
+  <script>
+    const STORAGE_KEY = 'roman_code_studio_v3';
+    const PROJECTS_KEY = 'roman_saved_projects_v3';
+
+    const defaultTemplates = {
+      html: `<div class="cyber-card">
+  <h1>ROMAN CODE STUDIO</h1>
+  <p>5 dil desteği, proje yöneticisi ve akıllı kod yardımcısı aktif!</p>
+  <button id="neonBtn">Sistemi Ateşle ⚡</button>
+  <div id="counterText">Enerji Seviyesi: %0</div>
+</div>`,
+      css: `body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #170d2e, #06060c);
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+}
+
+.cyber-card {
+  background: rgba(15, 15, 30, 0.88);
+  border: 2px solid #00f3ff;
+  box-shadow: 0 0 28px rgba(0, 243, 255, 0.4), inset 0 0 20px rgba(181, 55, 242, 0.3);
+  border-radius: 18px;
+  padding: 32px 26px;
+  text-align: center;
+  max-width: 340px;
+}
+
+h1 {
+  font-size: 1.45rem;
+  background: linear-gradient(90deg, #00f3ff, #b537f2, #ff007f);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #b4c0e4;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-bottom: 22px;
+}
+
+button {
+  background: linear-gradient(135deg, #00f3ff, #ff007f);
+  border: none;
+  color: #05050c;
+  font-weight: 800;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(255, 0, 127, 0.5);
+  transition: transform 0.2s;
+}
+
+button:hover { transform: scale(1.06); }
+
+#counterText {
+  margin-top: 16px;
+  font-family: monospace;
+  color: #00f3ff;
+  font-size: 0.92rem;
+}`,
+      js: `let power = 0;
+const btn = document.getElementById('neonBtn');
+const text = document.getElementById('counterText');
+
+btn.addEventListener('click', () => {
+  power = Math.min(100, power + 20);
+  text.textContent = "Enerji Seviyesi: %" + power;
+  console.log("ROMAN Studio Enerji Artışı:", power + "%");
+});`,
+      python: `# ROMAN // CODE STUDIO - Python 3
+def selamla(isim):
+    return f"Hoş geldin {isim}! Sistem tam kapasite hazır."
+
+print(selamla("Roman"))
+print("-" * 36)
+
+sayilar = [5, 10, 15, 20, 25]
+toplam = 0
+for s in sayilar:
+    toplam += s
+    print(f"Değer: {s} -> Küpü: {s ** 3}")
+
+print("-" * 36)
+print("Genel Toplam:", toplam)`,
+      java: `// ROMAN // CODE STUDIO - Java
+public class Main {
+    public static void main(String[] args) {
+        String creator = "Roman";
+        int version = 3;
+        
+        System.out.println("=== ROMAN JAVA JVM ===");
+        System.out.println("Geliştirici: " + creator);
+        System.out.println("Sürüm: v" + version + ".0");
+        
+        for (int i = 1; i <= 4; i++) {
+            System.out.println("Modül #" + i + " aktif edildi.");
+        }
+    }
+}`,
+      cpp: `// ROMAN // CODE STUDIO - C / C++ Motoru
+#include <iostream>
+using namespace std;
+
+int main() {
+    string isim = "Roman";
+    int hiz = 9800;
+    
+    cout << "=== ROMAN C++ ENGINE ===" << endl;
+    cout << "Kullanıcı: " << isim << endl;
+    cout << "İşlemci Hızı: " << hiz << " MHz" << endl;
+    
+    for (int i = 1; i <= 4; i++) {
+        cout << "Çekirdek [" << i << "] -> Çevrimiçi" << endl;
+    }
+    return 0;
+}`,
+      sql: `-- ROMAN // CODE STUDIO - SQL Veritabanı Motoru
+-- Hazır 'uyeler' tablosu üzerinde sorgu çalıştırabilir veya yeni kayıt ekleyebilirsiniz:
+
+INSERT INTO uyeler (id, ad, rol, puan) VALUES (5, 'Roman', 'Kurucu & Admin', 9999);
+
+SELECT * FROM uyeler WHERE puan >= 500;`
+    };
+
+    // Kod Yardımcısı Hazır Parçacıkları
+    const assistantSnippets = {
+      web: [
+        {
+          title: 'Neon Parlayan Kart (HTML)',
+          desc: 'Sayfaya siberpunk görünümlü bir kutu ekler.',
+          target: 'html',
+          code: `<div class="cyber-card">\n  <h2>Yeni Neon Modül</h2>\n  <p>Roman Studio ile tasarlandı.</p>\n</div>`
+        },
+        {
+          title: 'Animasyonlu Neon Buton (CSS)',
+          desc: 'Üzerine gelince parlayan gradyan buton stili.',
+          target: 'css',
+          code: `.glow-btn {\n  background: linear-gradient(90deg, #00f3ff, #ff007f);\n  color: #000;\n  padding: 12px 24px;\n  border: none;\n  border-radius: 8px;\n  font-weight: bold;\n  box-shadow: 0 0 20px #00f3ff;\n}`
+        },
+        {
+          title: 'Tıklama Sayacı (JavaScript)',
+          desc: 'Sayfadaki herhangi bir butona tıklama olayı bağlar.',
+          target: 'js',
+          code: `document.querySelector('button').addEventListener('click', () => {\n  alert('Roman Studio: İşlem Başarılı!');\n});`
+        }
+      ],
+      python: [
+        {
+          title: 'For Döngüsü Şablonu',
+          desc: '1’den 5’e kadar sayıları ve karelerini yazdırır.',
+          code: `for i in [1, 2, 3, 4, 5]:\n    print(f"Sayı: {i} | Karesi: {i ** 2}")`
+        },
+        {
+          title: 'Fonksiyon Tanımlama',
+          desc: 'Parametre alan ve sonuç döndüren fonksiyon.',
+          code: `def hesapla(x):\n    return x * 10 + 5\n\nprint("Sonuç:", hesapla(7))`
+        }
+      ],
+      java: [
+        {
+          title: 'For Döngüsü ve Çıktı',
+          desc: 'Java konsoluna sıralı veri yazdırır.',
+          code: `for (int i = 1; i <= 5; i++) {\n    System.out.println("Adım: " + i);\n}`
+        },
+        {
+          title: 'Değişken ve Hesaplama',
+          desc: 'Tam sayı değişkenleri toplayıp ekrana basar.',
+          code: `int a = 45;\nint b = 55;\nSystem.out.println("Toplam: " + (a + b));`
+        }
+      ],
+      cpp: [
+        {
+          title: 'C++ Cout Çıktı Bloğu',
+          desc: 'Ekrana metin ve sayısal değer yazdırır.',
+          code: `int skor = 100;\ncout << "Güncel Skor: " << skor << endl;`
+        },
+        {
+          title: 'C++ For Döngüsü',
+          desc: 'Belirli aralıkta döngü çalıştırır.',
+          code: `for (int i = 1; i <= 3; i++) {\n    cout << "Tur: " << i << endl;\n}`
+        }
+      ],
+      sql: [
+        {
+          title: 'Tüm Kayıtları Listele',
+          desc: 'Tablodaki tüm sütunları getirir.',
+          code: `SELECT * FROM uyeler;`
+        },
+        {
+          title: 'Yeni Kayıt Ekle (INSERT)',
+          desc: 'Tabloya yeni bir kullanıcı satırı ekler.',
+          code: `INSERT INTO uyeler (id, ad, rol, puan) VALUES (6, 'Alex', 'Geliştirici', 850);`
+        }
+      ]
+    };
+
+    let state = {
+      currentLang: 'web',
+      currentWebFile: 'html',
+      theme: '',
+      code: { ...defaultTemplates }
+    };
+
+    let errorLineNumber = null;
+
+    const editor = document.getElementById('codeEditor');
+    const lineNumbers = document.getElementById('lineNumbers');
+    const previewFrame = document.getElementById('previewFrame');
+    const previewStage = document.getElementById('previewStage');
+    const previewHeader = document.getElementById('previewHeader');
+    const consoleBox = document.getElementById('consoleBox');
+    const consoleLogs = document.getElementById('consoleLogs');
+    const webSubTabs = document.getElementById('webSubTabs');
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadFromLocalStorage();
+      loadEditorContent();
+      runCode();
+    });
+
+    function loadFromLocalStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          state.code = { ...defaultTemplates, ...parsed.code };
+          if (parsed.theme) {
+            state.theme = parsed.theme;
+            document.body.className = parsed.theme;
+            document.getElementById('themeSelect').value = parsed.theme;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function persistToLocalStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          code: state.code,
+          theme: state.theme
+        }));
+      } catch (e) {}
+    }
+
+    editor.addEventListener('input', () => {
+      errorLineNumber = null;
+      saveCurrentEditorToState();
+      updateLineNumbers();
+    });
+
+    editor.addEventListener('scroll', () => {
+      lineNumbers.scrollTop = editor.scrollTop;
+    });
+
+    editor.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        insertSymbol('  ');
+      }
+    });
+
+    function updateLineNumbers() {
+      const lines = editor.value.split('\n').length;
+      lineNumbers.innerHTML = '';
+      for (let i = 1; i <= lines; i++) {
+        const div = document.createElement('div');
+        div.className = 'line-num-item' + (errorLineNumber === i ? ' error-line' : '');
+        div.textContent = i;
+        lineNumbers.appendChild(div);
+      }
+    }
+
+    function saveCurrentEditorToState() {
+      if (state.currentLang === 'web') {
+        state.code[state.currentWebFile] = editor.value;
+      } else {
+        state.code[state.currentLang] = editor.value;
+      }
+      persistToLocalStorage();
+    }
+
+    function loadEditorContent() {
+      errorLineNumber = null;
+      if (state.currentLang === 'web') {
+        editor.value = state.code[state.currentWebFile];
+      } else {
+        editor.value = state.code[state.currentLang];
+      }
+      updateLineNumbers();
+    }
+
+    function changeTheme(themeClass) {
+      state.theme = themeClass;
+      document.body.className = themeClass;
+      persistToLocalStorage();
+      showToast('🎨 Neon tema güncellendi!');
+    }
+
+    function switchLanguage(lang) {
+      saveCurrentEditorToState();
+      state.currentLang = lang;
+
+      document.querySelectorAll('.lang-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      const deviceSwitcher = document.getElementById('deviceSwitcher');
+
+      if (lang === 'web') {
+        webSubTabs.style.display = 'flex';
+        previewStage.style.display = 'flex';
+        previewHeader.style.display = 'flex';
+        consoleBox.classList.remove('full-height');
+        if (window.innerWidth > 900) deviceSwitcher.style.display = 'flex';
+      } else {
+        webSubTabs.style.display = 'none';
+        previewStage.style.display = 'none';
+        previewHeader.style.display = 'none';
+        consoleBox.classList.add('full-height');
+        deviceSwitcher.style.display = 'none';
+      }
+
+      loadEditorContent();
+      runCode();
+    }
+
+    function switchWebFile(file) {
+      saveCurrentEditorToState();
+      state.currentWebFile = file;
+      document.querySelectorAll('.sub-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.file === file);
+      });
+      loadEditorContent();
+    }
+
+    function setPreviewDevice(mode, btnEl) {
+      document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      previewFrame.className = '';
+      if (mode === 'tablet') previewFrame.classList.add('tablet-mode');
+      if (mode === 'mobile') previewFrame.classList.add('mobile-mode');
+    }
+
+    function toggleFullscreenPreview() {
+      previewStage.classList.toggle('fullscreen-preview');
+    }
+
+    function setMobilePane(pane) {
+      const editorPane = document.getElementById('editorPane');
+      const outputPane = document.getElementById('outputPane');
+      const mobEditBtn = document.getElementById('mobEditBtn');
+      const mobOutBtn = document.getElementById('mobOutBtn');
+
+      if (pane === 'editor') {
+        editorPane.classList.remove('hidden-mobile');
+        outputPane.classList.add('hidden-mobile');
+        mobEditBtn.classList.add('active');
+        mobOutBtn.classList.remove('active');
+      } else {
+        editorPane.classList.add('hidden-mobile');
+        outputPane.classList.remove('hidden-mobile');
+        mobEditBtn.classList.remove('active');
+        mobOutBtn.classList.add('active');
+      }
+    }
+
+    function insertSymbol(sym) {
+      const start = editor.selectionStart;
+      const end = editor.selectionEnd;
+      const val = editor.value;
+      editor.value = val.substring(0, start) + sym + val.substring(end);
+      const cursorOffset = sym.length === 2 && sym !== '  ' && sym !== '=>' ? 1 : sym.length;
+      editor.selectionStart = editor.selectionEnd = start + cursorOffset;
+      editor.focus();
+      saveCurrentEditorToState();
+      updateLineNumbers();
+    }
+
+    function logToConsole(msg, type = 'log-out') {
+      const div = document.createElement('div');
+      div.className = type;
+      div.textContent = msg;
+      consoleLogs.appendChild(div);
+      consoleLogs.scrollTop = consoleLogs.scrollHeight;
+    }
+
+    function clearConsole() {
+      consoleLogs.innerHTML = '';
+    }
+
+    window.addEventListener('message', (event) => {
+      if (event.data && event.data.source === 'roman-sandbox') {
+        logToConsole('> ' + event.data.message, event.data.level === 'error' ? 'log-err' : 'log-out');
+      }
+    });
+
+    function runCode() {
+      saveCurrentEditorToState();
+      clearConsole();
+      errorLineNumber = null;
+      updateLineNumbers();
+
+      if (window.innerWidth <= 900) {
+        setMobilePane('output');
+      }
+
+      if (state.currentLang === 'web') runWebProject();
+      else if (state.currentLang === 'python') runPythonSimulator(state.code.python);
+      else if (state.currentLang === 'java') runJavaSimulator(state.code.java);
+      else if (state.currentLang === 'cpp') runCppSimulator(state.code.cpp);
+      else if (state.currentLang === 'sql') runSqlSimulator(state.code.sql);
+    }
+
+    // 1. WEB ENGINE
+    function runWebProject() {
+      logToConsole('[ROMAN WEB ENGINE] Canlı önizleme güncellendi.', 'log-sys');
+      const consoleHook = `<script>
+        (function() {
+          const origLog = console.log;
+          console.log = function(...args) {
+            window.parent.postMessage({ source: 'roman-sandbox', level: 'log', message: args.join(' ') }, '*');
+            origLog.apply(console, args);
+          };
+          window.onerror = function(msg, url, line) {
+            window.parent.postMessage({ source: 'roman-sandbox', level: 'error', message: 'JS Hatası (Satır ' + line + '): ' + msg }, '*');
+          };
+        })();
+      <\/script>`;
+
+      previewFrame.srcdoc = `<!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8"><style>${state.code.css}</style>${consoleHook}</head><body>${state.code.html}<script>${state.code.js}<\/script></body></html>`;
+    }
+
+    // 2. PYTHON ENGINE
+    function runPythonSimulator(code) {
+      logToConsole('[ROMAN PYTHON 3 RUNTIME] Çalıştırılıyor...\n', 'log-info');
+      const lines = code.split('\n');
+      const vars = {};
+      const funcs = {};
+      let currentLineIdx = 0;
+
+      try {
+        function evalExpr(expr) {
+          expr = expr.trim();
+          if ((expr.startsWith('f"') && expr.endsWith('"')) || (expr.startsWith("f'") && expr.endsWith("'"))) {
+            return expr.slice(2, -1).replace(/\{([^}]+)\}/g, (_, inside) => evalExpr(inside));
+          }
+          if ((expr.startsWith('"') && expr.endsWith('"')) || (expr.startsWith("'") && expr.endsWith("'"))) {
+            return expr.slice(1, -1);
+          }
+          const strMul = expr.match(/^(['"])(.*?)\1\s*\*\s*(\d+)$/);
+          if (strMul) return strMul[2].repeat(parseInt(strMul[3], 10));
+          if (expr.startsWith('[') && expr.endsWith(']')) {
+            return expr.slice(1, -1).split(',').map(i => evalExpr(i));
+          }
+          const funcCall = expr.match(/^([a-zA-Z_]\w*)\((.*)\)$/);
+          if (funcCall && funcs[funcCall[1]]) {
+            const fn = funcs[funcCall[1]];
+            const localVars = { ...vars, [fn.param]: evalExpr(funcCall[2]) };
+            return evalWithScope(fn.body.replace(/^return\s+/, ''), localVars);
+          }
+          return evalWithScope(expr, vars);
+        }
+
+        function evalWithScope(expr, scope) {
+          let jsExpr = expr;
+          const keys = Object.keys(scope).sort((a, b) => b.length - a.length);
+          for (const k of keys) {
+            jsExpr = jsExpr.replace(new RegExp(`\\b${k}\\b`, 'g'), JSON.stringify(scope[k]));
+          }
+          return Function('"use strict"; return (' + jsExpr + ')')();
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+          currentLineIdx = i + 1;
+          let line = lines[i].trim();
+          if (!line || line.startsWith('#')) continue;
+
+          if (line.startsWith('def ')) {
+            const m = line.match(/^def\s+([a-zA-Z_]\w*)\(([^)]*)\):/);
+            if (m && i + 1 < lines.length) {
+              funcs[m[1]] = { param: m[2].trim(), body: lines[i + 1].trim() };
+              i++;
+            }
+            continue;
+          }
+
+          if (line.startsWith('for ')) {
+            const m = line.match(/^for\s+([a-zA-Z_]\w*)\s+in\s+(.+):$/);
+            if (!m) throw new Error('Geçersiz for döngüsü sözdizimi');
+            const listVal = evalExpr(m[2]);
+            const block = [];
+            while (i + 1 < lines.length && (lines[i + 1].startsWith('    ') || lines[i + 1].startsWith('\t'))) {
+              block.push(lines[i + 1].trim());
+              i++;
+            }
+            for (const item of listVal) {
+              vars[m[1]] = item;
+              for (const bLine of block) execPyLine(bLine, vars, evalExpr);
+            }
+            continue;
+          }
+
+          execPyLine(line, vars, evalExpr);
+        }
+        logToConsole('\n[İşlem başarıyla tamamlandı]', 'log-sys');
+      } catch (err) {
+        errorLineNumber = currentLineIdx;
+        updateLineNumbers();
+        logToConsole(`Hata (Satır ${currentLineIdx}): ${err.message}`, 'log-err');
+      }
+    }
+
+    function execPyLine(line, vars, evalExpr) {
+      if (line.startsWith('print(') && line.endsWith(')')) {
+        const inner = line.slice(6, -1);
+        const parts = splitArgs(inner, ',');
+        logToConsole(parts.map(p => evalExpr(p)).join(' '), 'log-out');
+      } else if (line.includes('+=')) {
+        const [lhs, rhs] = line.split('+=').map(s => s.trim());
+        vars[lhs] = (vars[lhs] || 0) + evalExpr(rhs);
+      } else if (line.includes('=') && !line.includes('==')) {
+        const idx = line.indexOf('=');
+        vars[line.slice(0, idx).trim()] = evalExpr(line.slice(idx + 1).trim());
+      } else {
+        throw new Error('Tanımlanamayan ifade: ' + line);
+      }
+    }
+
+    // 3. JAVA ENGINE
+    function runJavaSimulator(code) {
+      logToConsole('[ROMAN JAVAC COMPILER] Çalıştırılıyor...\n', 'log-info');
+      const lines = code.split('\n');
+      const vars = {};
+      let currentLineIdx = 0;
+
+      try {
+        function evalJava(expr) {
+          expr = expr.trim();
+          const parts = splitArgs(expr, '+');
+          if (parts.length > 1) return parts.map(p => evalJava(p)).join('');
+          if (expr.startsWith('"') && expr.endsWith('"')) return expr.slice(1, -1);
+          if (expr.startsWith('(') && expr.endsWith(')')) return evalJava(expr.slice(1, -1));
+          let jsExpr = expr;
+          for (const k of Object.keys(vars).sort((a, b) => b.length - a.length)) {
+            const val = typeof vars[k] === 'string' ? JSON.stringify(vars[k]) : vars[k];
+            jsExpr = jsExpr.replace(new RegExp(`\\b${k}\\b`, 'g'), val);
+          }
+          return Function('"use strict"; return (' + jsExpr + ')')();
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+          currentLineIdx = i + 1;
+          let line = lines[i].trim();
+          if (!line || line.startsWith('//') || line.startsWith('public ') || line === '{' || line === '}') continue;
+
+          const vDecl = line.match(/^(String|int|double|boolean)\s+([a-zA-Z_]\w*)\s*=\s*(.+);$/);
+          if (vDecl) { vars[vDecl[2]] = evalJava(vDecl[3]); continue; }
+
+          const fMatch = line.match(/^for\s*\(\s*int\s+([a-zA-Z_]\w*)\s*=\s*(\d+)\s*;\s*\1\s*(<=|<)\s*(\d+)\s*;\s*\1\+\+\s*\)\s*\{?$/);
+          if (fMatch) {
+            const block = [];
+            while (i + 1 < lines.length && !lines[i + 1].trim().startsWith('}')) {
+              block.push(lines[i + 1].trim());
+              i++;
+            }
+            for (let k = parseInt(fMatch[2]); fMatch[3] === '<=' ? k <= parseInt(fMatch[4]) : k < parseInt(fMatch[4]); k++) {
+              vars[fMatch[1]] = k;
+              for (const b of block) {
+                const pm = b.match(/^System\.out\.println\((.*)\);$/);
+                if (pm) logToConsole(evalJava(pm[1]), 'log-out');
+              }
+            }
+            continue;
+          }
+
+          const pm = line.match(/^System\.out\.println\((.*)\);$/);
+          if (pm) { logToConsole(evalJava(pm[1]), 'log-out'); continue; }
+
+          throw new Error('Geçersiz Java komutu veya eksik noktalı virgül (;)');
+        }
+        logToConsole('\n[BUILD SUCCESSFUL]', 'log-sys');
+      } catch (err) {
+        errorLineNumber = currentLineIdx;
+        updateLineNumbers();
+        logToConsole(`Java Hatası (Satır ${currentLineIdx}): ${err.message}`, 'log-err');
+      }
+    }
+
+    // 4. C / C++ ENGINE
+    function runCppSimulator(code) {
+      logToConsole('[ROMAN G++ COMPILER] Derleniyor...\n', 'log-info');
+      const lines = code.split('\n');
+      const vars = {};
+      let currentLineIdx = 0;
+
+      try {
+        function evalCppVal(token) {
+          token = token.trim();
+          if (token === 'endl') return '\n';
+          if (token.startsWith('"') && token.endsWith('"')) return token.slice(1, -1);
+          let jsExpr = token;
+          for (const k of Object.keys(vars).sort((a, b) => b.length - a.length)) {
+            const val = typeof vars[k] === 'string' ? JSON.stringify(vars[k]) : vars[k];
+            jsExpr = jsExpr.replace(new RegExp(`\\b${k}\\b`, 'g'), val);
+          }
+          return Function('"use strict"; return (' + jsExpr + ')')();
+        }
+
+        function execCout(line) {
+          const body = line.replace(/^cout\s*<<\s*/, '').replace(/;$/, '');
+          const parts = body.split('<<');
+          const text = parts.map(p => evalCppVal(p)).join('').replace(/\n$/, '');
+          logToConsole(text, 'log-out');
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+          currentLineIdx = i + 1;
+          let line = lines[i].trim();
+          if (!line || line.startsWith('//') || line.startsWith('#') || line.startsWith('using ') || line.startsWith('int main') || line === '{' || line === '}' || line.startsWith('return ')) continue;
+
+          const vDecl = line.match(/^(string|int|double|float)\s+([a-zA-Z_]\w*)\s*=\s*(.+);$/);
+          if (vDecl) { vars[vDecl[2]] = evalCppVal(vDecl[3]); continue; }
+
+          const fMatch = line.match(/^for\s*\(\s*int\s+([a-zA-Z_]\w*)\s*=\s*(\d+)\s*;\s*\1\s*(<=|<)\s*(\d+)\s*;\s*\1\+\+\s*\)\s*\{?$/);
+          if (fMatch) {
+            const block = [];
+            while (i + 1 < lines.length && !lines[i + 1].trim().startsWith('}')) {
+              block.push(lines[i + 1].trim());
+              i++;
+            }
+            for (let k = parseInt(fMatch[2]); fMatch[3] === '<=' ? k <= parseInt(fMatch[4]) : k < parseInt(fMatch[4]); k++) {
+              vars[fMatch[1]] = k;
+              for (const b of block) if (b.startsWith('cout')) execCout(b);
+            }
+            continue;
+          }
+
+          if (line.startsWith('cout')) { execCout(line); continue; }
+          throw new Error('C++ sözdizimi hatası');
+        }
+        logToConsole('\n[Program çıkış kodu: 0]', 'log-sys');
+      } catch (err) {
+        errorLineNumber = currentLineIdx;
+        updateLineNumbers();
+        logToConsole(`C++ Hatası (Satır ${currentLineIdx}): ${err.message}`, 'log-err');
+      }
+    }
+
+    // 5. SQL ENGINE
+    function runSqlSimulator(code) {
+      logToConsole('[ROMAN SQL DATABASE ENGINE] Sorgular çalıştırılıyor...\n', 'log-info');
+      let table = [
+        { id: 1, ad: 'Emre', rol: 'Tasarımcı', puan: 420 },
+        { id: 2, ad: 'Zeynep', rol: 'Veri Analisti', puan: 780 },
+        { id: 3, ad: 'Kaan', rol: 'Backend Dev', puan: 650 },
+        { id: 4, ad: 'Elif', rol: 'Siber Güvenlik', puan: 910 }
+      ];
+
+      const statements = code.split(';').map(s => s.trim()).filter(s => s && !s.startsWith('--'));
+      try {
+        for (const rawStmt of statements) {
+          const stmt = rawStmt.replace(/^--.*$/gm, '').trim();
+          if (!stmt) continue;
+
+          if (/^INSERT INTO\s+uyeler/i.test(stmt)) {
+            const valMatch = stmt.match(/VALUES\s*\(([^)]+)\)/i);
+            if (!valMatch) throw new Error('INSERT VALUES formatı hatalı');
+            const vals = valMatch[1].split(',').map(v => v.trim().replace(/^'|'$/g, ''));
+            table.push({
+              id: Number(vals[0]),
+              ad: vals[1],
+              rol: vals[2],
+              puan: Number(vals[3])
+            });
+            logToConsole(`✓ 1 satır eklendi: ${vals[1]} (${vals[2]})`, 'log-sys');
+          } else if (/^SELECT\s+\*\s+FROM\s+uyeler/i.test(stmt)) {
+            let result = [...table];
+            const whereMatch = stmt.match(/WHERE\s+puan\s*(>=|<=|>|<|=)\s*(\d+)/i);
+            if (whereMatch) {
+              const op = whereMatch[1];
+              const target = Number(whereMatch[2]);
+              result = result.filter(r => {
+                if (op === '>=') return r.puan >= target;
+                if (op === '<=') return r.puan <= target;
+                if (op === '>') return r.puan > target;
+                if (op === '<') return r.puan < target;
+                return r.puan === target;
+              });
+            }
+            renderSqlTable(result);
+          } else {
+            throw new Error('Desteklenmeyen SQL sorgusu: ' + stmt);
+          }
+        }
+      } catch (err) {
+        logToConsole('SQL Hatası: ' + err.message, 'log-err');
+      }
+    }
+
+    function renderSqlTable(rows) {
+      if (!rows.length) {
+        logToConsole('(0 satır döndü)', 'log-out');
+        return;
+      }
+      const tbl = document.createElement('table');
+      tbl.className = 'sql-table';
+      const cols = Object.keys(rows[0]);
+      tbl.innerHTML = `<thead><tr>${cols.map(c => `<th>${c.toUpperCase()}</th>`).join('')}</tr></thead>` +
+        `<tbody>${rows.map(r => `<tr>${cols.map(c => `<td>${r[c]}</td>`).join('')}</tr>`).join('')}</tbody>`;
+      consoleLogs.appendChild(tbl);
+    }
+
+    function splitArgs(str, delimiter) {
+      const res = [];
+      let cur = '', depth = 0, inStr = false, qChar = '';
+      for (let c of str) {
+        if ((c === '"' || c === "'") && !inStr) { inStr = true; qChar = c; }
+        else if (c === qChar && inStr) { inStr = false; }
+        if (!inStr) {
+          if (c === '(' || c === '[') depth++;
+          if (c === ')' || c === ']') depth--;
+          if (c === delimiter && depth === 0) { res.push(cur.trim()); cur = ''; continue; }
+        }
+        cur += c;
+      }
+      if (cur.trim()) res.push(cur.trim());
+      return res;
+    }
+
+    // YARDIMCI & PROJE YÖNETİCİSİ ÇEKMECESİ
+    function openDrawer(mode) {
+      const overlay = document.getElementById('drawerOverlay');
+      const content = document.getElementById('drawerContent');
+      overlay.classList.add('open');
+
+      if (mode === 'assistant') {
+        const list = assistantSnippets[state.currentLang] || [];
+        content.innerHTML = `
+          <div class="drawer-header">
+            <div class="drawer-title">🤖 ROMAN KOD YARDIMCISI</div>
+            <button class="btn-secondary" onclick="closeDrawer()">✕</button>
+          </div>
+          <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:14px;">
+            Aktif dil (<b style="color:var(--neon-primary)">${state.currentLang.toUpperCase()}</b>) için hazır kod bloklarını tek tıkla editöre ekleyebilirsin:
+          </p>
+          ${list.map((item, idx) => `
+            <div class="snippet-card">
+              <h4>${item.title}</h4>
+              <p>${item.desc}</p>
+              <div class="snippet-preview">${escapeHtml(item.code)}</div>
+              <button class="btn btn-run" style="width:100%; justify-content:center;" onclick="applySnippet(${idx})">
+                ➕ Editöre Ekle
+              </button>
+            </div>
+          `).join('')}
+        `;
+      } else {
+        renderProjectsDrawer(content);
+      }
+    }
+
+    function applySnippet(idx) {
+      const item = assistantSnippets[state.currentLang][idx];
+      if (state.currentLang === 'web' && item.target) {
+        switchWebFile(item.target);
+      }
+      editor.value += '\n\n' + item.code;
+      saveCurrentEditorToState();
+      updateLineNumbers();
+      closeDrawer();
+      showToast('🤖 Kod parçacığı editöre eklendi!');
+    }
+
+    function renderProjectsDrawer(content) {
+      const projects = JSON.parse(localStorage.getItem(PROJECTS_KEY) || '[]');
+      content.innerHTML = `
+        <div class="drawer-header">
+          <div class="drawer-title">📁 PROJE YÖNETİCİSİ</div>
+          <button class="btn-secondary" onclick="closeDrawer()">✕</button>
+        </div>
+        <div class="save-box">
+          <input type="text" id="newProjectName" class="save-input" placeholder="Proje adı yazın..." />
+          <button class="btn btn-run" onclick="saveNamedProject()">Kaydet</button>
+        </div>
+        <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:10px;">Kayıtlı Projeler (${projects.length})</div>
+        ${projects.length === 0 ? '<p style="font-size:0.8rem; color:var(--text-muted);">Henüz kayıtlı proje yok.</p>' : ''}
+        ${projects.map((p, i) => `
+          <div class="project-item">
+            <div class="project-info">
+              <span class="project-name">${escapeHtml(p.name)}</span>
+              <span class="project-meta">${p.lang.toUpperCase()} • ${p.date}</span>
+            </div>
+            <div style="display:flex; gap:5px;">
+              <button class="btn-secondary" style="padding:5px 9px;" onclick="loadNamedProject(${i})">Aç</button>
+              <button class="btn-secondary" style="padding:5px 8px; color:#ff4d6d;" onclick="deleteNamedProject(${i})">🗑</button>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function saveNamedProject() {
+      saveCurrentEditorToState();
+      const input = document.getElementById('newProjectName');
+      const name = input.value.trim() || ('Roman Proje #' + Math.floor(Math.random() * 900 + 100));
+      const projects = JSON.parse(localStorage.getItem(PROJECTS_KEY) || '[]');
+      projects.unshift({
+        name,
+        lang: state.currentLang,
+        date: new Date().toLocaleDateString('tr-TR'),
+        code: JSON.parse(JSON.stringify(state.code))
+      });
+      localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
+      renderProjectsDrawer(document.getElementById('drawerContent'));
+      showToast('💾 "' + name + '" kaydedildi!');
+    }
+
+    function loadNamedProject(idx) {
+      const projects = JSON.parse(localStorage.getItem(PROJECTS_KEY) || '[]');
+      const proj = projects[idx];
+      if (!proj) return;
+      state.code = { ...defaultTemplates, ...proj.code };
+      switchLanguage(proj.lang);
+      closeDrawer();
+      showToast('📂 "' + proj.name + '" yüklendi!');
+    }
+
+    function deleteNamedProject(idx) {
+      const projects = JSON.parse(localStorage.getItem(PROJECTS_KEY) || '[]');
+      projects.splice(idx, 1);
+      localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
+      renderProjectsDrawer(document.getElementById('drawerContent'));
+      showToast('🗑 Proje silindi.');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerOverlay').classList.remove('open');
+    }
+
+    function closeDrawerOnBackdrop(e) {
+      if (e.target.id === 'drawerOverlay') closeDrawer();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // Araç Çubuğu Yardımcıları
+    function formatCode() {
+      const lines = editor.value.split('\n');
+      let indent = 0;
+      editor.value = lines.map(line => {
+        const trimmed = line.trim();
+        if (trimmed.startsWith('}') || trimmed.startsWith('</')) indent = Math.max(0, indent - 1);
+        const res = '  '.repeat(indent) + trimmed;
+        if (trimmed.endsWith('{') || (trimmed.startsWith('<') && !trimmed.startsWith('</') && !trimmed.endsWith('/>') && !trimmed.includes('</'))) indent++;
+        return res;
+      }).join('\n');
+      saveCurrentEditorToState();
+      updateLineNumbers();
+      showToast('✨ Kod hizalandı!');
+    }
+
+    function copyCode() {
+      navigator.clipboard.writeText(editor.value).then(() => showToast('📋 Kod panoya kopyalandı!'));
+    }
+
+    function downloadProject() {
+      saveCurrentEditorToState();
+      const map = {
+        web: { name: 'roman-studio.html', body: `<!DOCTYPE html><html><head><meta charset="UTF-8"><style>${state.code.css}</style></head><body>${state.code.html}<script>${state.code.js}<\/script></body></html>` },
+        python: { name: 'roman_app.py', body: state.code.python },
+        java: { name: 'Main.java', body: state.code.java },
+        cpp: { name: 'main.cpp', body: state.code.cpp },
+        sql: { name: 'query.sql', body: state.code.sql }
+      };
+      const item = map[state.currentLang];
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([item.body], { type: 'text/plain;charset=utf-8' }));
+      a.download = item.name;
+      a.click();
+      showToast('💾 ' + item.name + ' indirildi!');
+    }
+
+    function resetCurrentCode() {
+      if (state.currentLang === 'web') state.code[state.currentWebFile] = defaultTemplates[state.currentWebFile];
+      else state.code[state.currentLang] = defaultTemplates[state.currentLang];
+      loadEditorContent();
+      runCode();
+      showToast('↺ Şablon sıfırlandı.');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2300);
+    }
+  </script>
+</body>
+</html>
